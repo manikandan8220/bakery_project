@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}wislist - Cherii Bakery{% endblock %}
+
+{% block content %}
+<style>
+    .wishlist-card {
+        background-color: #f7e6aa;
+        border-radius: 12px;
+        overflow: hidden;
+        text-align: center;
+        padding: 10px;
+    }
+    .wishlist-img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+    .wishlist-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    .wishlist-btn {
+        padding: 8px 16px;
+        border-radius: 20px;
+        border: 1px solid #d8b200;
+        background-color: white;
+        font-weight: bold;
+        cursor: pointer;
+    }
+    .wishlist-btn-remove {
+        background-color: #f7e6aa;
+        border: none;
+    }
+</style>
+
+<div class="container py-4">
+    <div class="wishlist-actions">
+        <button class="wishlist-btn-remove wishlist-btn" id="removeAll">REMOVE ALL</button>
+    </div>
+    <div class="row g-4" id="wishlistContainer"></div>
+</div>
+
+<script>
+function loadWishlist() {
+    const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+    const container = document.getElementById('wishlistContainer');
+    container.innerHTML = '';
+
+    wishlist.forEach(item => {
+        container.innerHTML += `
+            <div class="col-md-3 col-sm-6">
+                <div class="wishlist-card">
+                    <img src="${item.img}" class="wishlist-img" alt="${item.name}">
+                    <h6 class="fw-bold mt-2">${item.name}</h6>
+                    <p>${item.price}</p>
+                </div>
+            </div>
+        `;
+    });
+}
+
+document.getElementById('removeAll').addEventListener('click', () => {
+    localStorage.removeItem('wishlist');
+    loadWishlist();
+});
+
+loadWishlist();
+</script>
+{% endblock %}
+

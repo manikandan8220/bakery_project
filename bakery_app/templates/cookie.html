@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .product-img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-top-left-radius: 0.5rem;
+        border-top-right-radius: 0.5rem;
+    }
+</style>
+
+<section style="background-color: #fef5ef; font-family: 'League Spartan', sans-serif; font-size: 20px; padding: 40px 0;">
+    <div class="container text-center">
+        <h5 style="color: #d87c34; font-weight: bold; margin-bottom: 30px;">Cookies</h5>
+        <div class="row g-4">
+            {% for product in products %}
+            <div class="col-6 col-md-4 mb-4">
+                <div class="card border-0 shadow-sm h-100 position-relative">
+                    <!-- Heart Icon -->
+                    <button class="btn btn-light position-absolute top-0 end-0 m-2 p-2 rounded-circle shadow-sm heart-btn"
+                        data-name="{{ product.name }}"
+                        data-price="{{ product.price }}"
+                        data-img="{% static 'images/'|add:product.img %}">
+                        <i class="far fa-heart"></i>
+                    </button>
+
+                    <!-- Product Image -->
+                    <a href="{% url 'detail' %}">
+                      <img src="{% static 'images/'|add:product.img %}" class="product-img" alt="{{ product.name }}">
+                     </a>
+
+                    <!-- Card Body -->
+                    <div class="card-body text-center p-3" style="background-color: #f8e6c9; border-bottom-left-radius: 10px; border-bottom-right-radius: 10px;">
+                        <h6 class="fw-bold m-0" style="font-size: 18px;">{{ product.name }}</h6>
+                        <p class="m-0" style="font-size: 14px;">{{ product.price }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+     <!-- Decorative Divider -->
+       <div style="text-align: center; margin-top: 30px;">
+          <img src="{% static 'images/img4.png' %}" alt="divider" 
+           style="max-width: 100%; height: auto;">
+      </div>
+</section>
+
+<script>
+document.querySelectorAll('.heart-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const icon = this.querySelector('i');
+        icon.classList.toggle('far');
+        icon.classList.toggle('fas');
+        icon.style.color = icon.classList.contains('fas') ? 'red' : 'black';
+
+        // Get product data
+        const name = this.getAttribute('data-name');
+        const price = this.getAttribute('data-price');
+        const img = this.getAttribute('data-img');
+
+        // Load existing wishlist
+        let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+        // Check if already exists
+        const exists = wishlist.some(item => item.name === name);
+        if (!exists) {
+            wishlist.push({ name, price, img });
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+        }
+    });
+});
+</script>
+{% endblock %}

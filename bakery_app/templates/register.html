@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}Register - Cherii Bakery{% endblock %}
+{% block content %}
+
+<section style="font-family: 'League Spartan', sans-serif; font-size: 20px; padding: 40px 0; background-color: #fdf6ef;">
+    <div class="container">
+        <div class="d-flex flex-wrap" style="border-bottom: 1px solid #e67300;">
+            <a href="{% url 'login' %}" class="text-center" style="flex: 1; color: #e67300; padding: 15px 0; font-weight: bold; text-decoration: none;">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            <a href="{% url 'register' %}" class="text-center" style="flex: 1; background-color: #e67300; color: white; padding: 15px 0; font-weight: bold; text-decoration: none;">
+                <i class="fas fa-user"></i> Register
+            </a>
+        </div>
+
+           <!-- Messages -->
+
+        {% if messages %}
+            <div class="mt-3">
+                {% for message in messages %}
+                    {% if 'error' in message.tags %}
+                        <div style="padding: 10px; background-color: #ffcccc; border-radius: 6px;">
+                            {{ message }}
+                        </div>
+                    {% else %}
+                        <div style="padding: 10px; background-color: #ccffcc; border-radius: 6px;">
+                            {{ message }}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="row mt-4 align-items-center">
+            <div class="col-lg-6 col-md-12 text-center mb-4">
+                <div style="display: inline-block; transform: rotate(-5deg); border: 15px solid #e67300; border-radius: 15px; padding: 5px;">
+                    <img src="{% static 'images/login.png' %}" alt="Chocolate Cake" style="width: 100%; max-width: 350px; border-radius: 8px;">
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-12">
+                <form method="post" action="{% url 'register' %}" style="max-width: 400px; margin: auto;">
+                    {% csrf_token %}
+                    {{ form.email.label_tag }} {{ form.email }}
+                    {{ form.password.label_tag }} {{ form.password }}
+                    <div class="mb-3 d-flex gap-2">
+                        <div style="flex: 1;">
+                            {{ form.first_name.label_tag }} {{ form.first_name }}
+                        </div>
+                        <div style="flex: 1;">
+                            {{ form.last_name.label_tag }} {{ form.last_name }}
+                        </div>
+                    </div>
+                    <div class="mb-3" style="font-size: 16px;">
+                        {{ form.terms }} <label for="terms"> I Have Read And Agree To The <span style="color: #e67300; font-weight: bold;">Terms</span> And <span style="color: #e67300; font-weight: bold;">Privacy Policy</span> </label>
+                    </div>
+                    <button type="submit" style="background-color: #ffd633; color: white; font-weight: bold; padding: 12px; border: none; border-radius: 25px; width: 100%; font-size: 18px;"> Register </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

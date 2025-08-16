@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}payment - Cherii Bakery{% endblock %}
+
+{% block content %}
+
+<style>
+    body {
+        font-family: 'League Spartan', sans-serif;
+        font-size: 20px;
+        background-color: #fff8f0;
+    }
+    .product-img {
+        border-radius: 8px;
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+    }
+    .weight-btn {
+        border: 1px solid #ccc;
+        padding: 5px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        background-color: white;
+        transition: 0.2s;
+    }
+    .weight-btn.active {
+        border: 2px solid #ffb400;
+        background-color: #fff3cd;
+    }
+    .qty-btn {
+        background-color: #ffb400;
+        border: none;
+        padding: 5px 15px;
+        font-weight: bold;
+        font-size: 20px;
+        color: white;
+    }
+    .section-title {
+        font-weight: bold;
+        font-size: 22px;
+        color: #ff6600;
+        margin-top: 20px;
+        margin-bottom: 10px;
+    }
+    .price-box {
+        font-size: 18px;
+        background: white;
+        border-radius: 10px;
+        padding: 15px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .order-btn {
+        background-color: #eaed46;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+    .order-btn:hover {
+        background-color: #e7eb1b;
+    }
+    .payment-card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 500px;
+        margin: auto;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+</style>
+
+<div class="container py-4">
+    <!-- Product Section -->
+    <div class="section-title text-center py-4">Product details</div>
+    <div class="row g-4 align-items-center">
+        <div class="col-md-6">
+            <img src="{% static 'images/cak2.png' %}" alt="Choco Delight Cake" class="product-img shadow-sm" style="width: 100%; height: 300px;">
+        </div>
+        <div class="col-md-6">
+            <h5 class="text-muted">Chari Bakery</h5>
+           <h3 class="fw-bold text-uppercase text-warning">CHOCO DELIGHT CAKE</h3>
+            <p>This delectable treat is a heavenly combination of rich, velvety chocolate and a melt-in-your-mouth texture. Whether you’re a chocolate lover or looking to satisfy your sweet tooth, Choco Delight Cake is the perfect choice.</p>
+            <p class="fw-bold mb-1">₹ <span id="base-price">400</span> 
+                <span class="fw-normal" style="font-size:16px;">INCL. OF ALL TAXES</span>
+            </p>
+
+            <!-- Weight -->
+            <span class="fw-bold">WEIGHT:</span>
+            <div class="mt-2 d-flex flex-wrap gap-2">
+                <div class="weight-btn active" data-price="400">500 G</div>
+                <div class="weight-btn" data-price="750">1 KG</div>
+                <div class="weight-btn" data-price="1400">2 KG</div>
+                <div class="weight-btn" data-price="1600">2 KG</div>
+                <div class="weight-btn" data-price="1800">2 KG</div>
+                <div class="weight-btn" data-price="2400">2 KG</div>
+            </div>
+
+            <!-- Quantity -->
+            <div class="mt-3">
+                <span class="fw-bold">QUANTITY:</span>
+                <div class="mt-2 d-flex align-items-center gap-2">
+                    <button class="qty-btn" id="minus-btn">-</button>
+                    <input type="text" id="qty" value="1" class="form-control text-center" style="width:70px;" readonly>
+                    <button class="qty-btn" id="plus-btn">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Address Section -->
+    <div class="section-title text-center py-4">ADD ADDRESS</div>
+    <div class="row g-4 align-items-center">
+        <div class="col-md-6">
+            <form id="payment-form" method="POST" action="{% url 'order' %}">
+                {% csrf_token %}
+                <input type="text" name="name" class="form-control mb-2" placeholder="Name*" required>
+                <input type="text" name="location" class="form-control mb-2" placeholder="Delivery Location*" required>
+                <input type="tel" name="mobile" class="form-control mb-2" placeholder="Mobile No*" required>
+                <textarea name="address" class="form-control mb-2" placeholder="Address*" rows="2" required></textarea>
+                
+                <!-- Payment -->
+                <div class="section-title text-center py-4">PAYMENT OPTIONS</div>
+                <div class="payment-card">
+                    <label><input type="radio" name="payment" value="upi" required> Pay UPI</label>
+                    <input type="text" name="upi_id" placeholder="Enter UPI ID" class="form-control mt-1">
+
+                    <label class="mt-2"><input type="radio" name="payment" value="wallet"> Pay Wallet</label>
+                    <input type="text" name="wallet_id" placeholder="Enter Wallet ID" class="form-control mt-1">
+
+                    <label class="mt-2"><input type="radio" name="payment" value="card"> Pay Credit Card</label>
+                    <input type="text" name="card_id" placeholder="Enter Card ID" class="form-control mt-1">
+                </div>
+
+                <!-- Summary -->
+                <div class="mt-4 price-box">
+                    <div class="d-flex justify-content-between"><span>QUANTITY:</span><span id="summary-qty">1</span></div>
+                    <div class="d-flex justify-content-between"><span>TOTAL PRODUCT PRICE:</span><span>₹<span id="summary-price">400</span></span></div>
+                    <div class="d-flex justify-content-between"><span>DISCOUNT (15%):</span><span>-₹<span id="summary-discount">60</span></span></div>
+                    <div class="d-flex justify-content-between"><span>DELIVERY FEE:</span><span>₹<span id="summary-delivery">40</span></span></div>
+                    <div class="d-flex justify-content-between"><span>INCL. GST 5%:</span><span>₹<span id="summary-gst">17</span></span></div>
+                    <div class="d-flex justify-content-between fw-bold mt-2" style="border-top: 1px solid #ddd; padding-top: 5px;">
+                        <span>TOTAL PRICE AMOUNT:</span><span>₹<span id="summary-total">437</span></span>
+                    </div>
+                </div>
+
+                <div class="text-center mt-3">
+                    <button type="submit" class="order-btn btn btn-sm px-4 py-2">PAY & ORDER NOW</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="col-md-6">
+            <img src="{% static 'images/pay1.png' %}" alt="Address Image" class="product-img shadow-sm" style="height: 400px; object-fit: cover;">
+        </div>
+    </div>
+</div>
+
+<script>
+    let qty = 1;
+    let price = 400;
+
+    function updateSummary() {
+        const totalProductPrice = price * qty;
+        const discount = totalProductPrice * 0.15;
+        const delivery = 40;
+        const gst = (totalProductPrice - discount + delivery) * 0.05;
+        const total = totalProductPrice - discount + delivery + gst;
+
+        document.getElementById("summary-qty").textContent = qty;
+        document.getElementById("summary-price").textContent = totalProductPrice;
+        document.getElementById("summary-discount").textContent = discount.toFixed(0);
+        document.getElementById("summary-delivery").textContent = delivery;
+        document.getElementById("summary-gst").textContent = gst.toFixed(0);
+        document.getElementById("summary-total").textContent = total.toFixed(0);
+    }
+
+    document.querySelectorAll(".weight-btn").forEach(btn => {
+        btn.addEventListener("click", function() {
+            document.querySelectorAll(".weight-btn").forEach(b => b.classList.remove("active"));
+            this.classList.add("active");
+            price = parseInt(this.dataset.price);
+            updateSummary();
+        });
+    });
+
+    document.getElementById("plus-btn").addEventListener("click", () => {
+        qty++;
+        document.getElementById("qty").value = qty;
+        updateSummary();
+    });
+
+    document.getElementById("minus-btn").addEventListener("click", () => {
+        if (qty > 1) {
+            qty--;
+            document.getElementById("qty").value = qty;
+            updateSummary();
+        }
+    });
+
+    updateSummary();
+</script>
+{% endblock %}
+
+

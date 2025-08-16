@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About Us - Cherii Bakery{% endblock %}
+
+{% block content %}
+
+<section style="font-family: 'League Spartan', sans-serif; font-size: 20px; background-color: #fff4e5; padding: 40px 0;">
+
+    <!-- SEND US A MESSAGE -->
+
+    <div class="container">
+        <h4 style="text-align:center; color: #e67300; font-weight: bold; margin-bottom: 10px;">SEND US A MESSAGE</h4>
+        <p style="text-align:center; font-size: 16px; margin-bottom: 40px;">
+            You can also use the form below to contact us directly. Our team will get back to you within 24 hours.
+        </p>
+        <div class="row align-items-center">
+            <div class="col-lg-6 col-md-12 mb-4">
+                <form method="post" action="{% url 'contact' %}" style="max-width: 500px; margin: auto;">
+                    {% csrf_token %}
+                    <input type="text" name="name" placeholder="Name*" required 
+                           style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px;">
+                    <input type="email" name="email" placeholder="E Mail*" required
+                           style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px;">
+                    <input type="text" name="phone" placeholder="Phone Number*" required
+                           style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px;">
+                    <input type="text" name="subject" placeholder="Subject*" required
+                           style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px;">
+                    <textarea name="message" placeholder="Message*" required
+                              style="width: 100%; padding: 10px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 4px; height: 120px;"></textarea>
+                    <button type="submit" 
+                            style="background-color: #ffc107; border: none; padding: 10px 20px; font-weight: bold; border-radius: 4px; width: 100%;">
+                        SEND MESSAGES
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right Side Image -->
+
+            <div class="col-lg-6 col-md-12 text-center">
+                <img src="{% static 'images/pic2.png' %}" alt="Count Memories Not Calories" style="max-width: 500px; width: 100%;">
+            </div>
+        </div>
+    </div>
+
+    <!-- OUR BRANCHES -->
+
+    <div class="container mt-5" style="font-family: 'League Spartan', sans-serif; font-size: 20px;">
+    <h4 style="text-align:center; color: #e67300; font-weight: bold; margin-bottom: 40px;">
+        OUR BRANCHES ACROSS TAMIL NADU
+    </h4>
+
+    <!-- Branch 1 -->
+     
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6 col-md-12 text-center mb-3 mb-lg-0">
+            <img src="{% static 'images/cont1.png' %}" alt="Branch 1" style="width: 70%; border-radius: 8px;">
+        </div>
+        <div class="col-lg-6 col-md-12">
+            <p style="margin: 0;">
+                <b>Chennai</b><br>No. 45, Anna Salai, T. Nagar, Chennai - 600017<br><br>
+                <b>Coimbatore</b><br>12, BB Road, RS Puram, Coimbatore - 641002<br><br>
+                <b>Madurai</b><br>28, KK Nagar Main Road, Madurai - 625020
+            </p>
+        </div>
+    </div>
+
+    <!-- Branch 2 -->
+
+      <div class="row align-items-center mb-5">
+            <div class="col-lg-6 col-md-12 text-center mb-3 mb-lg-0">
+                <img src="{% static 'images/cont2.png' %}" alt="Branch 2" style="width: 70%; border-radius: 8px;">
+            </div>
+            <div class="col-lg-6 col-md-12">
+                <p style="margin: 0;">
+                    <b>Tiruchirappalli (Trichy)</b><br>7, Salai Road, Thillai Nagar, Trichy - 620018<br><br>
+                    <b>Salem</b><br>15, Five Roads, Fairlands, Salem - 636016<br><br>
+                    <b>Tirunelveli</b><br>11 South Bypass Road, Palayamkottai, Tirunelveli - 627002
+                </p>
+            </div>
+        </div>
+
+    <!-- Branch 3 -->
+
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6 col-md-12 text-center mb-3 mb-lg-0">
+            <img src="{% static 'images/cont3.png' %}" alt="Branch 3" style="width: 70%; border-radius: 8px;">
+        </div>
+        <div class="col-lg-6 col-md-12">
+            <p style="margin: 0;">
+                <b>Erode</b><br>9, Brough Road, Erode - 638001<br><br>
+                <b>Vellore</b><br>14, Katpadi Road, Gandhi Nagar, Vellore - 632006<br><br>
+                <b>Thoothukudi (Tuticorin)</b><br>6, Beach Road, Tuticorin - 628001
+            </p>
+        </div>
+    </div>
+</div>
+
+  
+</section>
+{% endblock content %}
